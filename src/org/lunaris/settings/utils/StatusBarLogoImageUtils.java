@@ -50,7 +50,7 @@ public class StatusBarLogoImageUtils {
     /** Target dimension in pixels for the saved logo bitmap. */
     private static final int TARGET_SIZE = 64;  // 64 px is crisp enough at any density
 
-    /** Folder inside /sdcard/Lunaris-OS/ where the file is stored. */
+    /** Folder inside /sdcard/GazaOS/ where the file is stored. */
     private static final String FEATURE_PATH = "statusbar_logo";
 
     /** Prefix used for the saved file and for cleaning up old copies. */
@@ -83,7 +83,7 @@ public class StatusBarLogoImageUtils {
             source.recycle();
 
             // Prepare output directory
-            File directory = new File("/sdcard/Lunaris-OS/" + FEATURE_PATH);
+            File directory = new File("/sdcard/GazaOS/" + FEATURE_PATH);
             if (!directory.exists() && !directory.mkdirs()) {
                 Log.e(TAG, "Failed to create directory: " + directory.getAbsolutePath());
                 scaled.recycle();

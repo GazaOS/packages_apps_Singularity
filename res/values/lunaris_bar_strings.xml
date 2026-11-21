@@ -184,7 +184,7 @@
     <string name="lunaris_bar_next_track">Next track</string>
     <string name="lunaris_bar_night">Night</string>
     <string name="lunaris_bar_no_bounce">No bounce</string>
-    <string name="lunaris_bar_no_shortcuts">Add apps, contacts, or actions in Lunaris Bar settings.</string>
+    <string name="lunaris_bar_no_shortcuts">Add apps, contacts, or actions in Gaza Bar settings.</string>
     <string name="lunaris_bar_none">None</string>
     <string name="lunaris_bar_normal_bounce">Normal</string>
     <string name="lunaris_bar_notification_volume">Notifications</string>
@@ -286,7 +286,7 @@
     <string name="lunaris_bar_status_bar_dynamic_island_unlock">Unlock</string>
     <string name="lunaris_bar_status_bar_dynamic_island_vpn">Vpn</string>
     <string name="lunaris_bar_status_bar_dynamic_island_width_scale">Chip width</string>
-    <string name="lunaris_bar_status_bar_show_dynamic_island">Use Lunaris Bar</string>
+    <string name="lunaris_bar_status_bar_show_dynamic_island">Use Gaza Bar</string>
     <string name="lunaris_bar_stopwatch">Stopwatch</string>
     <string name="lunaris_bar_stream">Stream</string>
     <string name="lunaris_bar_string">String</string>
@@ -308,7 +308,7 @@
     <string name="lunaris_bar_three_dp">3 dp</string>
     <string name="lunaris_bar_timer">Timer</string>
     <string name="lunaris_bar_timezone">Time zone</string>
-    <string name="lunaris_bar_title">Lunaris Bar</string>
+    <string name="lunaris_bar_title">Gaza Bar</string>
     <string name="lunaris_bar_toggle_action">Toggle action</string>
     <string name="lunaris_bar_toggle_label">Toggle label</string>
     <string name="lunaris_bar_toggle_shape">Toggle shape</string>
@@ -326,7 +326,7 @@
     <string name="lunaris_bar_waves">Waves</string>
     <string name="lunaris_bar_widget">Widget</string>
     <string name="lunaris_bar_widget_theme">Widget theme</string>
-    <string name="lunaris_bar_widget_unavailable">This widget is unavailable. Add it again in Lunaris Bar settings.</string>
+    <string name="lunaris_bar_widget_unavailable">This widget is unavailable. Add it again in Gaza Bar settings.</string>
     <string name="lunaris_bar_screen_profile">Use separate layout for this screen size</string>
     <string name="lunaris_bar_custom_radius">Use custom corner radius</string>
     <string name="lunaris_bar_camera_width">Camera gap width</string>
@@ -396,7 +396,7 @@
     <string name="lunaris_bar_track">Track</string>
     <string name="lunaris_bar_bluetooth_settings">Bluetooth settings</string>
     <string name="lunaris_bar_reset_all">Reset All to Defaults</string>
-    <string name="lunaris_bar_reset_all_message">Restore all Lunaris Bar settings, colors, shapes, animations, gestures, and screen profiles to their defaults? Added cards will be removed and Lunaris Bar will be turned off.</string>
+    <string name="lunaris_bar_reset_all_message">Restore all Gaza Bar settings, colors, shapes, animations, gestures, and screen profiles to their defaults? Added cards will be removed and Gaza Bar will be turned off.</string>
     <string name="lunaris_bar_reset_slider">Reset %1$s to %2$s</string>
     <string name="lunaris_bar_expanded_shape">Expanded background shape</string>
     <string name="lunaris_bar_appearance_theme">Theme and background</string>

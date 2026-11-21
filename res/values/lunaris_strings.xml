@@ -18,9 +18,9 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
-    <!-- Singularity -->
-    <string name="lunaris_dashboard_title">Singularity</string>
-    <string name="lunaris_dashboard_summary">Explore infinity</string>
+    <!-- Gaza Lab -->
+    <string name="lunaris_dashboard_title">Gaza Lab</string>
+    <string name="lunaris_dashboard_summary">Every customization you need, crafted for GazaOS</string>
     <string name="about_device_name">Device</string>
 
     <!-- Categories -->
@@ -1448,6 +1448,7 @@
     <string name="status_bar_logo_position_title">Logo position</string>
     <string name="status_bar_logo_style_title">Logo style</string>
     <string name="status_bar_logo_style_summary">Select custom logo to be displayed</string>
+    <string name="status_bar_logo_style_gazaos">GazaOS</string>
     <string name="status_bar_logo_style_android">Android</string>
     <string name="status_bar_logo_style_adidas">Adidas</string>
     <string name="status_bar_logo_style_alien">Alien</string>
@@ -1525,7 +1526,7 @@
     <string name="quickswitch_launcher_title">Quick Switch</string>
     <string name="quickswitch_launcher_summary">Switch default launcher</string>
     <string name="wallpaper_overlay_title">Wallpaper overlay</string>
-    <string name="wallpaper_overlay_summary">Enable for Lunaris Launcher, disable for Pixel Launcher</string>
+    <string name="wallpaper_overlay_summary">Enable for Gaza Launcher, disable for Pixel Launcher</string>
     <string name="quickswitch_not_supported">QuickSwitch is not supported; the system only has one launcher.</string>
     <string name="quickswitch_footer_text">
         Notes: \n\n
@@ -2064,7 +2065,7 @@
     
     <!-- Footer -->
     <string name="lock_glymps_footer_title">Important Information</string>
-    <string name="lock_glymps_footer_text">📁 Local folder: /sdcard/LunarisGlymps\n\n⚠️ Low-end devices may experience slight lag\n\n🎨 Tip: Use Custom Accent in Monet Settings for stable colors</string>
+    <string name="lock_glymps_footer_text">📁 Local folder: /sdcard/GazaGlymps\n\n⚠️ Low-end devices may experience slight lag\n\n🎨 Tip: Use Custom Accent in Monet Settings for stable colors</string>
 
     <!-- Preview strings -->
     <string name="lock_glymps_preview_category">Current Wallpapers</string>
@@ -2895,7 +2896,7 @@
     <string name="md3_system_animation_style">MD3 spring</string>
 
     <!-- Dynamic island -->
-    <string name="status_bar_dynamic_island_title">Lunaris Bar</string>
+    <string name="status_bar_dynamic_island_title">Gaza Bar</string>
     <string name="status_bar_dynamic_island_summary">Customize chips, cards, colors, and gestures</string>
     <string name="dynamic_island_footer_title">About Dynamic Island</string>
     <string name="dynamic_island_intro">Turn on Dynamic island and choose the features you want in the centered chip.</string>
@@ -3077,7 +3078,7 @@
     <string name="ts_expiring_soon_message">This keybox\'s certificate expires on %1$s. It will stop working after expiry. Use Import keybox to load a valid replacement from a trusted source.</string>
     <string name="ts_expiry_unknown">unknown expiry</string>
     <string name="ts_untrusted_root_title">Unrecognized keybox root</string>
-    <string name="ts_untrusted_root_message">This keybox has a certificate chain rooted at an authority not recognized by Lunaris. It may still pass Strong Integrity on some devices. You can keep it installed or use Import keybox to load a replacement from a trusted source.</string>
+    <string name="ts_untrusted_root_message">This keybox has a certificate chain rooted at an authority not recognized by GazaOS. It may still pass Strong Integrity on some devices. You can keep it installed or use Import keybox to load a replacement from a trusted source.</string>
     <string name="ts_revocation_expiring_soon">Keybox expiring soon — tap to review</string>
     <string name="ts_revocation_chain_invalid">Certificate chain is invalid — tap to review</string>
     <string name="ts_revocation_untrusted_root">Keybox chain has an unrecognized root — may still pass integrity</string>

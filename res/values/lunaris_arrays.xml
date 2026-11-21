@@ -741,7 +741,7 @@
 
     <!-- Custom logo style -->
     <string-array name="statusbar_logo_labels" translatable="false">
-        <item>@string/status_bar_logo_style_android</item>
+        <item>@string/status_bar_logo_style_gazaos</item>
         <item>@string/status_bar_logo_style_adidas</item>
         <item>@string/status_bar_logo_style_alien</item>
         <item>@string/status_bar_logo_style_apple</item>
@@ -778,7 +778,7 @@
     </string-array>
 
     <string-array name="statusbar_logo_drawables" translatable="false">
-        <item>ic_android_logo</item>
+        <item>ic_gazaos_logo</item>
         <item>ic_adidas</item>
         <item>ic_alien</item>
         <item>ic_apple_logo</item>
@@ -828,7 +828,7 @@
     </string-array>
 
     <string-array name="quickswitch_launcher_entries">
-        <item>Lunaris Launcher</item>
+        <item>Gaza Launcher</item>
         <item>Pixel Launcher</item>
     </string-array>
 
@@ -1454,7 +1454,7 @@
 
     <string-array name="compose_volume_style_entries">
         <item>Axion</item>
-        <item>Lunaris</item>
+        <item>GazaOS</item>
         <item>Moto</item>
     </string-array>
     <string-array name="compose_volume_style_values" translatable="false">
