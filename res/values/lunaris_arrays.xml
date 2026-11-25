@@ -774,6 +774,8 @@
         <item>@string/status_bar_logo_style_ubuntu</item>
         <item>@string/status_bar_logo_style_mint</item>
         <item>@string/status_bar_logo_style_amogus</item>
+        <item>@string/status_bar_logo_style_android</item>
+        <item>@string/status_bar_logo_style_palestine_flag</item>
         <item>@string/status_bar_logo_style_custom_image</item>
     </string-array>
 
@@ -811,6 +813,8 @@
         <item>ic_ubuntu_logo</item>
         <item>ic_mint_logo</item>
         <item>ic_amogus</item>
+        <item>ic_android_logo</item>
+        <item>ic_palestine_flag</item>
         <item>custom_image</item>
     </string-array>
 

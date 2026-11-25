@@ -89,7 +89,7 @@ public class StatusBar extends SettingsPreferenceFragment implements
     private static final int PULLDOWN_DIR_LEFT = 2;
     private static final int PULLDOWN_DIR_ALWAYS = 3;
 
-    private static final int LOGO_STYLE_CUSTOM = 33;
+    private static final int LOGO_STYLE_CUSTOM = 35;
     private static final int LOGO_CUSTOM_IMAGE_REQUEST = 3001;
 
     private LineageSystemSettingListPreference mStatusBarClock;

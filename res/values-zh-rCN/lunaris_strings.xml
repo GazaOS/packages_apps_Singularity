@@ -1306,12 +1306,12 @@
     <string name="quickswitch_launcher_title">快速切换</string>
     <string name="quickswitch_launcher_summary">切换默认启动器</string>
     <string name="wallpaper_overlay_title">壁纸叠加层</string>
-    <string name="wallpaper_overlay_summary">为 Lunaris 启动器启用，为 Pixel 启动器禁用</string>
+    <string name="wallpaper_overlay_summary">为 Gaza 启动器启用，为 Pixel 启动器禁用</string>
     <string name="quickswitch_not_supported">不支持快速切换；系统中只有一个启动器。</string>
     <string name="quickswitch_footer_text">
         注意：\n\n
         1. 外部启动器模块/修改必须适配 QuickSwitch 结构才能正常工作。\n\n
-        2. 切换之前或之后，请根据需求启用/禁用壁纸叠加层：使用 Lunaris 启动器时启用，使用 Pixel 启动器时禁用，以确保壁纸和样式正常生效
+        2. 切换之前或之后，请根据需求启用/禁用壁纸叠加层：使用 Gaza 启动器时启用，使用 Pixel 启动器时禁用，以确保壁纸和样式正常生效
     </string>
 
     <!-- Floating rotation button -->
@@ -1771,7 +1771,7 @@
 
     <!-- 页脚 -->
     <string name="lock_glymps_footer_title">重要信息</string>
-    <string name="lock_glymps_footer_text">📁 本地文件夹：/sdcard/LunarisGlymps\n\n⚠️ 低端设备可能会出现轻微卡顿\n\n🎨 提示：在 Monet 设置中使用自定义强调色以获得稳定的颜色</string>
+    <string name="lock_glymps_footer_text">📁 本地文件夹：/sdcard/GazaGlymps\n\n⚠️ 低端设备可能会出现轻微卡顿\n\n🎨 提示：在 Monet 设置中使用自定义强调色以获得稳定的颜色</string>
 
     <!-- Preview strings -->
     <string name="lock_glymps_preview_category">当前壁纸</string>

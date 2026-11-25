@@ -151,7 +151,11 @@ class StatusBarLogoStylePreference @JvmOverloads constructor(
 
         return try {
             val d = res.getDrawable(id, context.theme) ?: return null
-            d.mutate().apply { setTint(getThemeIconColor()) }
+            if (name == "ic_palestine_flag") {
+                d.mutate()
+            } else {
+                d.mutate().apply { setTint(getThemeIconColor()) }
+            }
         } catch (_: Throwable) {
             null
         }
