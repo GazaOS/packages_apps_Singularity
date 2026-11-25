@@ -288,6 +288,8 @@
 
     <!-- Lockscreen categories -->
     <string name="lockscreen_interface_category">Interface</string>
+    <string name="lockscreen_dark_status_bar_title">Dark status bar</string>
+    <string name="lockscreen_dark_status_bar_summary">Always use dark status bar icons on the lock screen</string>
 
     <!-- Lockscreen lock icon -->
     <string name="lockscreen_hide_lock_icon_title">Hide lock icon</string>
@@ -1891,22 +1893,25 @@
     <string name="notification_row_transparency_summary">Set translucent background for notifications in QS</string>
     <string name="notification_row_transparency_lockscreen_title">Translucent lockscreen notifications</string>
     <string name="notification_row_transparency_lockscreen_summary">Set translucent background for notifications in lockscreen</string>
-    <string name="lock_screen_moto_compact_notifications_title">Moto compact notification design</string>
-    <string name="lock_screen_moto_compact_notifications_summary">Show up to seven app icons in separate circles. Tap an icon to preview its notifications; tap again to collapse.</string>
-    <string name="lock_screen_moto_compact_notifications_disabled_summary">Turn on compact lock screen notifications to use this design</string>
-    <string name="lock_screen_stacked_notifications_title">Stacked lock screen notifications</string>
-    <string name="lock_screen_stacked_notifications_summary">Layer lock screen notifications into rounded cards. Tap the stack to expand; tap empty space to collapse.</string>
-    <string name="lock_screen_stacked_notifications_compact_summary">Turn off compact lock screen notifications to use stacked cards</string>
-    <string name="lock_screen_notifications_bottom_anchored_title">Bottom-aligned lock screen notifications</string>
-    <string name="lock_screen_notifications_bottom_anchored_summary">Align all notification styles at your chosen position near the bottom of the lock screen</string>
-    <string name="lock_screen_notifications_anchor_position_title">Notification anchor position</string>
+    <string name="lock_screen_notifications_settings_summary">Choose notification style and position</string>
+    <string name="lock_screen_notification_appearance_title">Notification appearance</string>
+    <string name="lock_screen_notification_style_hint">Compact includes the Moto design option. Full list includes iOS-style stacked cards. Turn on the style you want below.</string>
+    <string name="lock_screen_moto_compact_notifications_title">Moto compact notifications</string>
+    <string name="lock_screen_moto_compact_notifications_summary">Customize Compact with up to seven app icons in separate circles. Tap an icon to preview its notifications; tap again to collapse.</string>
+    <string name="lock_screen_stacked_notifications_title">iOS-style stacked notifications</string>
+    <string name="lock_screen_stacked_notifications_summary">Customize Full list with iOS-style stacked rounded cards. Tap the stack to expand; tap empty space to collapse.</string>
+    <string name="lock_screen_notifications_bottom_anchored_title">Bottom-aligned notifications</string>
+    <string name="lock_screen_notifications_bottom_anchored_summary">Position notifications near the bottom of the lock screen. Works with Compact and Full list.</string>
+    <string name="lock_screen_notifications_anchor_position_title">Notification position</string>
     <string name="lock_screen_notifications_anchor_position_summary">Position of the bottom edge, measured from the top of the screen. Higher values move notifications lower.</string>
     <string name="notifications_above_clock_title">Notifications above clock</string>
-    <string name="notifications_above_clock_summary">Show notifications over custom clocks, so full-screen styles do not push them off-screen</string>
+    <string name="notifications_above_clock_summary">Allow notifications to overlap custom or dynamic clocks. Bottom alignment still follows your chosen position.</string>
 
     <!-- Ambient Wallpaper -->
     <string name="doze_always_on_wallpaper_title">Ambient wallpaper</string>
     <string name="doze_always_on_wallpaper_summary">Show lockscreen wallpaper on Ambient Display</string>
+    <string name="doze_always_on_wallpaper_blur_title">Blur ambient wallpaper</string>
+    <string name="doze_always_on_wallpaper_blur_summary">Blur wallpaper on Ambient Display</string>
 
     <!-- Squiggle animation for media notification -->
     <string name="media_category_title">Media player</string>
@@ -3152,4 +3157,25 @@
     <string name="edge_light_animation_direction_title">Animation direction</string>
     <string name="edge_light_direction_normal">Normal</string>
     <string name="edge_light_direction_reversed">Reversed</string>
+    <string name="lockscreen_media_player_style_title">Media player style</string>
+    <string name="lockscreen_media_player_style_default">Default</string>
+    <string name="lockscreen_media_player_style_album_art">Album Art</string>
+    <string name="lockscreen_media_player_style_one_ui">OneUI</string>
+    <string name="lockscreen_media_player_style_cos">COS</string>
+
+    <!-- System blur -->
+    <string name="system_blur_settings_title">System blur</string>
+    <string name="system_blur_settings_summary">Customize blur tint and radius across the system</string>
+    <string name="system_blur_tint_category">Tint</string>
+    <string name="system_blur_tint_override_title">Override tint</string>
+    <string name="system_blur_tint_override_summary">Use the same tint for all system blur surfaces</string>
+    <string name="system_blur_tint_mode_title">Tint color</string>
+    <string name="system_blur_custom_color_title">Custom color</string>
+    <string name="system_blur_tint_alpha_title">Tint alpha</string>
+    <string name="system_blur_tint_alpha_summary" formatted="false">0% is transparent; 100% is opaque</string>
+    <string name="system_blur_radius_category">Blur radius</string>
+    <string name="system_blur_radius_override_title">Override blur radius</string>
+    <string name="system_blur_radius_override_summary">Use the same radius for all system blur surfaces</string>
+    <string name="system_blur_radius_title">Radius</string>
+
 </resources>
