@@ -11,6 +11,15 @@
         android:title="@string/qs_clock_title">
 
         <Preference
+            android:key="lock_styles_studio"
+            android:title="@string/lockscreen_hyperos_studio_title"
+            android:summary="@string/lockscreen_hyperos_studio_summary">
+            <intent
+                android:action="com.android.wallpaper.action.LOCK_SCREENS"
+                android:targetPackage="org.lunaris.lockstyles" />
+        </Preference>
+
+        <Preference
             android:key="clock_styles_settings"
             android:title="@string/ls_clock_title"
             android:summary="@string/ls_clock_summary"

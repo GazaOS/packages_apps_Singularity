@@ -60,7 +60,7 @@
             android:key="lock_screen_custom_clock_hyper_blur"
             android:title="@string/lock_screen_custom_clock_hyper_blur_title"
             android:summary="@string/lock_screen_custom_clock_hyper_blur_summary"
-            android:defaultValue="false" />
+            android:defaultValue="true" />
 
     </PreferenceCategory>
 

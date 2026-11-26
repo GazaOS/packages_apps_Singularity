@@ -2370,6 +2370,8 @@
     <!-- Lockscreen Clock Highlight Guide -->
     <string name="ls_clock_title">Lockscreen Clocks</string>
     <string name="ls_clock_summary">Set your clock style and widgets</string>
+    <string name="lockscreen_hyperos_studio_title">HyperOS Lock Styles Studio</string>
+    <string name="lockscreen_hyperos_studio_summary">Customize magazine lock screens, HyperBlur clocks, depth effect, and shortcuts</string>
     <string name="clock_styles_disclaimer_title">Before you continue</string>
     <string name="clock_styles_disclaimer_message">For the best experience with clock faces and widgets, please make sure to:\n\n• Disable lockscreen Smartspace\n• Disable lockscreen weather\n• Disable the large clock style\n\nYou can find these options in the Lockscreen settings.</string>
     <string name="ls_clock_face_highlight_text">Swipe left or right to preview clock styles</string>
