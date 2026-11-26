@@ -18,7 +18,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
     <!-- Singularity -->
-    <string name="lunaris_dashboard_title">Singularity</string>
+    <string name="lunaris_dashboard_title">Gaza Lab</string>
     <string name="lunaris_dashboard_summary">探索无限</string>
     <string name="about_device_name">设备</string>
 
