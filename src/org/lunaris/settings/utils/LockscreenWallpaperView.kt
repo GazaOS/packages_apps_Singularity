@@ -17,10 +17,11 @@
 package org.lunaris.settings.utils
 
 import android.app.WallpaperManager
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.drawable.Drawable
-import android.os.Handler
-import android.os.Looper
 import android.util.AttributeSet
 import android.widget.ImageView
 
@@ -30,19 +31,16 @@ class LockscreenWallpaperView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : ImageView(context, attrs, defStyleAttr) {
 
-    private val handler = Handler(Looper.getMainLooper())
-    private var currentLockWallpaperDrawable: Drawable? = null
+    private var receiverRegistered: Boolean = false
 
-    private val wallpaperChecker = object : Runnable {
-        override fun run() {
+    private val wallpaperChangedReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
             updateLockscreenWallpaper()
-            handler.postDelayed(this, 2000)
         }
     }
 
     init {
         updateLockscreenWallpaper()
-        handler.postDelayed(wallpaperChecker, 2000)
     }
 
     private fun updateLockscreenWallpaper() {
@@ -50,18 +48,41 @@ class LockscreenWallpaperView @JvmOverloads constructor(
         val lockDrawable: Drawable? = try {
             wallpaperManager.getDrawable(WallpaperManager.FLAG_LOCK)
                 ?: wallpaperManager.drawable
-        } catch (e: Exception) {
-            wallpaperManager.drawable
+                ?: wallpaperManager.builtInDrawable
+        } catch (_: Exception) {
+            try {
+                wallpaperManager.drawable
+            } catch (_: Exception) {
+                null
+            }
         }
 
-        if (lockDrawable != null && lockDrawable != currentLockWallpaperDrawable) {
-            currentLockWallpaperDrawable = lockDrawable
+        if (lockDrawable != null) {
             setImageDrawable(lockDrawable)
         }
     }
 
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        if (!receiverRegistered) {
+            context.registerReceiver(
+                wallpaperChangedReceiver,
+                IntentFilter(Intent.ACTION_WALLPAPER_CHANGED),
+                Context.RECEIVER_EXPORTED
+            )
+            receiverRegistered = true
+        }
+        updateLockscreenWallpaper()
+    }
+
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
-        handler.removeCallbacks(wallpaperChecker)
+        if (receiverRegistered) {
+            try {
+                context.unregisterReceiver(wallpaperChangedReceiver)
+            } catch (_: IllegalArgumentException) {
+            }
+            receiverRegistered = false
+        }
     }
 }

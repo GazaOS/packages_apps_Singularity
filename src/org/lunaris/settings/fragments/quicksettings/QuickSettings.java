@@ -139,7 +139,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         findPreference(KEY_QS_MIST_ENABLED).setOnPreferenceChangeListener(this);
         findPreference(Settings.System.QS_BLUR_ENABLED).setOnPreferenceChangeListener(this);
         boolean mistEnabled = Settings.System.getIntForUser(
-                getContext().getContentResolver(), KEY_QS_MIST_ENABLED, 0,
+                getContext().getContentResolver(), KEY_QS_MIST_ENABLED, 1,
                 UserHandle.USER_CURRENT) == 1;
         updateMistDesignPreferences(mistEnabled);
 
@@ -330,7 +330,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
             headerImage.loadValue();
         }
         updateMistDesignPreferences(Settings.System.getIntForUser(
-                getContext().getContentResolver(), KEY_QS_MIST_ENABLED, 0,
+                getContext().getContentResolver(), KEY_QS_MIST_ENABLED, 1,
                 UserHandle.USER_CURRENT) == 1);
     }
 

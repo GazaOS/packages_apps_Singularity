@@ -17,12 +17,13 @@
 package org.lunaris.settings.utils
 
 import android.app.WallpaperManager
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.RenderEffect
 import android.graphics.Shader
 import android.graphics.drawable.Drawable
-import android.os.Handler
-import android.os.Looper
 import android.util.AttributeSet
 import android.widget.ImageView
 import androidx.core.content.res.use
@@ -34,14 +35,12 @@ open class WallpaperView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : ImageView(context, attrs, defStyleAttr) {
 
-    private val handler = Handler(Looper.getMainLooper())
-    private var currentWallpaperDrawable: Drawable? = null
     private var isBlurred: Boolean = false
+    private var receiverRegistered: Boolean = false
 
-    private val wallpaperChecker = object : Runnable {
-        override fun run() {
+    private val wallpaperChangedReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
             setWallpaperPreview()
-            handler.postDelayed(this, 2000)
         }
     }
 
@@ -50,19 +49,18 @@ open class WallpaperView @JvmOverloads constructor(
             isBlurred = it.getBoolean(R.styleable.WallpaperView_blurred, false)
         }
         setWallpaperPreview()
-        handler.postDelayed(wallpaperChecker, 2000)
     }
 
     protected open fun updateWallpaper() {
-        val wallpaperManager = WallpaperManager.getInstance(context)
-        val wallpaperDrawable: Drawable? = wallpaperManager.drawable
-
-        if (wallpaperDrawable != currentWallpaperDrawable) {
-            currentWallpaperDrawable = wallpaperDrawable
-            wallpaperDrawable?.let {
-                setImageDrawable(it)
-                applyBlurEffect()
-            }
+        val wallpaperDrawable: Drawable? = try {
+            val wallpaperManager = WallpaperManager.getInstance(context)
+            wallpaperManager.drawable ?: wallpaperManager.builtInDrawable
+        } catch (_: Exception) {
+            null
+        }
+        if (wallpaperDrawable != null) {
+            setImageDrawable(wallpaperDrawable)
+            applyBlurEffect()
         }
     }
 
@@ -72,15 +70,33 @@ open class WallpaperView @JvmOverloads constructor(
 
     private fun applyBlurEffect() {
         if (isBlurred) {
-            val blurEffect = RenderEffect.createBlurEffect(100f, 100f, Shader.TileMode.MIRROR)
-            setRenderEffect(blurEffect)
+            setRenderEffect(RenderEffect.createBlurEffect(100f, 100f, Shader.TileMode.MIRROR))
         } else {
             setRenderEffect(null)
         }
     }
 
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        if (!receiverRegistered) {
+            context.registerReceiver(
+                wallpaperChangedReceiver,
+                IntentFilter(Intent.ACTION_WALLPAPER_CHANGED),
+                Context.RECEIVER_EXPORTED
+            )
+            receiverRegistered = true
+        }
+        setWallpaperPreview()
+    }
+
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
-        handler.removeCallbacks(wallpaperChecker)
+        if (receiverRegistered) {
+            try {
+                context.unregisterReceiver(wallpaperChangedReceiver)
+            } catch (_: IllegalArgumentException) {
+            }
+            receiverRegistered = false
+        }
     }
 }
