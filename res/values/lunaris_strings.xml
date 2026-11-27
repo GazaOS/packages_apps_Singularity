@@ -3180,4 +3180,10 @@
     <string name="system_blur_radius_override_summary">Use the same radius for all system blur surfaces</string>
     <string name="system_blur_radius_title">Radius</string>
 
+    <!-- GazaOS UI Style Presets -->
+    <string name="gazaos_ui_preset_title">GazaOS UI Style Preset</string>
+    <string name="gazaos_ui_preset_summary">Switch between HyperOS Control Center and AOSP Look Lite</string>
+    <string name="gazaos_ui_preset_hyperos">HyperOS Control Center (Split QS + Blur)</string>
+    <string name="gazaos_ui_preset_aosp_lite">AOSP Look Lite (Stock QS + No Blur)</string>
+
 </resources>

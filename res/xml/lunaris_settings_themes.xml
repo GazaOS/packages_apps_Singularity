@@ -149,7 +149,7 @@
             android:summary="%s"
             android:entries="@array/compose_volume_style_entries"
             android:entryValues="@array/compose_volume_style_values"
-            android:defaultValue="2" />
+            android:defaultValue="1" />
 
     </PreferenceCategory>
 

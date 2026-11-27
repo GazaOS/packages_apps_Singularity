@@ -20,6 +20,12 @@
     xmlns:lineage="http://schemas.android.com/apk/res-auto"
     android:title="@string/quick_settings_title" >
 
+    <Preference
+        android:key="pref_gazaos_ui_preset"
+        android:title="@string/gazaos_ui_preset_title"
+        android:summary="@string/gazaos_ui_preset_summary"
+        android:persistent="false" />
+
     <PreferenceCategory
          android:title="@string/qs_misc_category">
 
@@ -53,7 +59,7 @@
             android:key="qs_split_shade"
             android:title="@string/qs_split_shade_title"
             android:summary="@string/qs_split_shade_summary"
-            android:defaultValue="false" />
+            android:defaultValue="true" />
 
         <org.lunaris.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_bounce_effect"

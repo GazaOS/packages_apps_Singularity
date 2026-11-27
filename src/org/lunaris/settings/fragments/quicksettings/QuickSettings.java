@@ -23,6 +23,7 @@ import android.os.UserHandle;
 import android.os.SystemProperties;
 import android.provider.Settings;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
@@ -61,6 +62,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
 
     public static final String TAG = "QuickSettings";
 
+    private static final String KEY_UI_PRESET = "pref_gazaos_ui_preset";
     private static final String KEY_QS_MIST_ENABLED = "qs_mist_enabled";
     // These controls belong to the original design. Preserve their saved values while using Mist.
     private static final String[] ORIGINAL_DESIGN_KEYS = {
@@ -135,6 +137,14 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         super.onCreate(savedInstanceState);
 
         addPreferencesFromResource(R.xml.lunaris_settings_quick_settings);
+
+        Preference presetPref = findPreference(KEY_UI_PRESET);
+        if (presetPref != null) {
+            presetPref.setOnPreferenceClickListener(pref -> {
+                showUiPresetDialog();
+                return true;
+            });
+        }
 
         findPreference(KEY_QS_MIST_ENABLED).setOnPreferenceChangeListener(this);
         findPreference(Settings.System.QS_BLUR_ENABLED).setOnPreferenceChangeListener(this);
@@ -456,6 +466,55 @@ public class QuickSettings extends SettingsPreferenceFragment implements
             VibrationUtils.triggerVibration(getContext(), 3);
         }
         return super.onPreferenceTreeClick(preference);
+    }
+
+    private void showUiPresetDialog() {
+        Context context = getContext();
+        if (context == null) return;
+        CharSequence[] items = new CharSequence[] {
+            getString(R.string.gazaos_ui_preset_hyperos),
+            getString(R.string.gazaos_ui_preset_aosp_lite)
+        };
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.gazaos_ui_preset_title)
+                .setItems(items, (dialog, which) -> applyUiPreset(which == 0))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void applyUiPreset(boolean hyperOsMode) {
+        Context context = getContext();
+        if (context == null) return;
+        ContentResolver resolver = context.getContentResolver();
+        int val = hyperOsMode ? 1 : 0;
+        int sliderStyle = hyperOsMode ? 2 : 0;
+
+        Settings.System.putIntForUser(resolver, KEY_QS_MIST_ENABLED, val, UserHandle.USER_CURRENT);
+        Settings.System.putIntForUser(resolver, Settings.System.QS_SPLIT_SHADE, val, UserHandle.USER_CURRENT);
+        Settings.System.putIntForUser(resolver, Settings.System.QS_BLUR_ENABLED, val, UserHandle.USER_CURRENT);
+        Settings.System.putIntForUser(resolver, "compose_volume_style", hyperOsMode ? 1 : 0, UserHandle.USER_CURRENT);
+
+        Settings.Secure.putIntForUser(resolver, "lunaris_qs_panel_swipe_enabled", val, UserHandle.USER_CURRENT);
+        Settings.Secure.putIntForUser(resolver, "lunaris_qs_miui_animation", val, UserHandle.USER_CURRENT);
+        Settings.Secure.putIntForUser(resolver, "lunaris_qs_miui_split_animation", val, UserHandle.USER_CURRENT);
+        Settings.Secure.putIntForUser(resolver, "ax_qs_tile_style", val, UserHandle.USER_CURRENT);
+        Settings.Secure.putIntForUser(resolver, "ax_qqs_brightness_vertical_slider_style", sliderStyle, UserHandle.USER_CURRENT);
+        Settings.Secure.putIntForUser(resolver, "ax_qs_brightness_vertical_slider_style", sliderStyle, UserHandle.USER_CURRENT);
+        Settings.Secure.putIntForUser(resolver, "ax_qs_split_shade_brightness_vertical_slider_style", sliderStyle, UserHandle.USER_CURRENT);
+        Settings.Secure.putIntForUser(resolver, "ax_qqs_volume_vertical_slider_style", sliderStyle, UserHandle.USER_CURRENT);
+        Settings.Secure.putIntForUser(resolver, "ax_qs_volume_vertical_slider_style", sliderStyle, UserHandle.USER_CURRENT);
+        Settings.Secure.putIntForUser(resolver, "ax_qs_split_shade_volume_vertical_slider_style", sliderStyle, UserHandle.USER_CURRENT);
+
+        SwitchPreferenceCompat mistPref = findPreference(KEY_QS_MIST_ENABLED);
+        if (mistPref != null) mistPref.setChecked(hyperOsMode);
+        SwitchPreferenceCompat splitPref = findPreference(Settings.System.QS_SPLIT_SHADE);
+        if (splitPref != null) splitPref.setChecked(hyperOsMode);
+        SwitchPreferenceCompat blurPref = findPreference(Settings.System.QS_BLUR_ENABLED);
+        if (blurPref != null) blurPref.setChecked(hyperOsMode);
+
+        updateBlurPreferences(hyperOsMode);
+        updateMistDesignPreferences(hyperOsMode);
+        SystemUtils.showSystemUiRestartDialog(getActivity());
     }
 
     @Override
